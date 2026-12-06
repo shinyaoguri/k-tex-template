@@ -412,10 +412,10 @@ L. Lamport, ``\LaTeX: A Document ...'', 1994.
 \verb|\url{}|を使うと自動で等幅フォントになり，適切な位置で改行される．
 直接URLを書いた場合との違いを以下に示す．
 \begin{itemize}
-    \item \verb|\url{}|あり：\url{https://www.ipsj.or.jp/journal/submit/style.html}
-    \item \verb|\url{}|なし：https://www.ipsj.or.jp/journal/submit/style.html
+    \item \verb|\url{}|あり：\url{https://example.com/latex/references.html}
+    \item \verb|\url{}|なし：https://example.com/latex/references.html
 \end{itemize}
-\verb|\url{}|を使わないとURLが途中で改行されず，overfullの原因になったり，見た目が崩れることがある．
+後者は意図的にはみ出させた例である．URLが途中で改行されず，コンパイルログに\verb|Overfull \hbox|の警告が出る．
 
 %% ===========================================================
 \section{Overfullへの対処}
