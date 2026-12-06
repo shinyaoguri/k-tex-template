@@ -13,10 +13,9 @@
 - [執筆環境の選び方](#執筆環境の選び方)
 - [準備:テンプレートを手に入れる](#準備テンプレートを手に入れる)
 - [方法1:Overleafで書く（いちばん簡単・おすすめ）](#方法1overleafで書くいちばん簡単おすすめ)
-- [ターミナルの基本（方法2〜4で共通）](#ターミナルの基本方法24で共通)
+- [ターミナルの基本（方法2〜3で共通）](#ターミナルの基本方法23で共通)
 - [方法2:ローカル環境で書く（MacTeX）](#方法2ローカル環境で書くmactex)
-- [方法3:Dockerで書く](#方法3dockerで書く)
-- [方法4:Appleコンテナで書く](#方法4appleコンテナで書く)
+- [方法3:Appleコンテナで書く](#方法3appleコンテナで書く)
 - [レジュメを書き始める](#レジュメを書き始める)
 - [（参考）卒論を書く](#参考卒論を書く)
 - [makeコマンド一覧](#makeコマンド一覧)
@@ -27,7 +26,7 @@
 - **レジュメ**（A4・2段組）のきれいなPDFを作れます．レイアウトはテンプレートにおまかせで，中身を書くことに集中できます
 - 下書き中は透かし（DRAFT表示）と日付を自動で入れられるので，版の取り違えを防げます
 - 卒論用のスタイルと，LaTeXの書き方見本（図・表・数式・ソースコードなど）も入っています
-- コンパイル（`.tex`ファイルからPDFを作る作業）の環境は4種類から選べます．**LaTeXをはじめて使う人はOverleaf（方法1）を選べばOKです**
+- コンパイル（`.tex`ファイルからPDFを作る作業）の環境は3種類から選べます．**LaTeXをはじめて使う人はOverleaf（方法1）を選べばOKです**
 
 ## 執筆環境の選び方
 
@@ -35,8 +34,7 @@
 |---|---|---|
 | [方法1:Overleaf](#方法1overleafで書くいちばん簡単おすすめ) | **まずはこれ**．ブラウザだけで完結，インストール不要 | 無料枠にはコンパイル時間の制限あり |
 | [方法2:ローカル環境](#方法2ローカル環境で書くmactex) | 好きなエディタで書きたい，オフラインで書きたい | MacTeXのインストールが必要（約5GB） |
-| [方法3:Docker](#方法3dockerで書く) | PCの環境を汚したくない，Dockerを使ったことがある | LaTeX本体のインストール不要．イメージ約8GB |
-| [方法4:Appleコンテナ](#方法4appleコンテナで書く) | Docker Desktopを入れたくない | macOS 26以降・Apple Silicon限定（実験的） |
+| [方法3:Appleコンテナ](#方法3appleコンテナで書く) | MacにTeX Live本体をインストールせずに書きたい | macOS 26以降・Apple Silicon限定（実験的） |
 
 どれを選んでもほぼ同じPDFが作れます（TeX Liveのバージョンが環境ごとに少し違うため，細かな組版が変わることはあります）．迷ったらOverleafで始めて，慣れてきたら他の方法に移るのがおすすめです．
 
@@ -71,9 +69,9 @@
 
 > **無料枠の注意:** 無料プランはコンパイル時間に制限があり，大きな画像をたくさん使ったりページ数が増えたりするとタイムアウトすることがあります（レジュメや一般的な卒論のサイズなら十分使えます）．
 
-## ターミナルの基本（方法2〜4で共通）
+## ターミナルの基本（方法2〜3で共通）
 
-方法2〜4は「ターミナル」でコマンドを入力して操作します．使ったことがなくても，次の2つだけ覚えれば大丈夫です．
+方法2〜3は「ターミナル」でコマンドを入力して操作します．使ったことがなくても，次の2つだけ覚えれば大丈夫です．
 
 **ターミナルの開き方（macOS）:**
 `アプリケーション` → `ユーティリティ` → `ターミナル.app` を開きます（Spotlight検索（⌘+スペース）で「ターミナル」と入力してもOK）．
@@ -111,7 +109,7 @@ cd テンプレートを置いた場所/k-tex-template-main
 
 ### 使い方（毎回）
 
-[テンプレートのフォルダに移動](#ターミナルの基本方法24で共通)してから，次のコマンドを実行するとPDF（`main.pdf`）ができます．
+[テンプレートのフォルダに移動](#ターミナルの基本方法23で共通)してから，次のコマンドを実行するとPDF（`main.pdf`）ができます．
 
 ```
 latexmk main.tex
@@ -130,7 +128,7 @@ latexmk -pv main.tex
 latexmk -pvc main.tex        # または make watch
 ```
 
-自動再コンパイル（`-pvc`）とSyncTeX（エディタとPDFの相互ジャンプ）はローカル環境専用の機能で，Docker・Appleコンテナでは使えません．
+自動再コンパイル（`-pvc`）とSyncTeX（エディタとPDFの相互ジャンプ）はローカル環境専用の機能で，Appleコンテナでは使えません．
 
 **中間ファイルの掃除:**
 コンパイルすると`.aux` `.log`などの中間ファイルができます．散らかってきたら次で掃除できます．
@@ -140,37 +138,9 @@ latexmk -c      # 中間ファイルのみ削除（PDFは残す）．make clean 
 latexmk -C      # PDFも含めて生成物をすべて削除．make distclean でも同じ
 ```
 
-## 方法3:Dockerで書く
+## 方法3:Appleコンテナで書く
 
-Docker（アプリを「コンテナ」という隔離された箱の中で動かすツール）を使い，LaTeX一式が入った公式イメージ（[texlive/texlive](https://hub.docker.com/r/texlive/texlive)）でコンパイルする方法です．
-自分のPCにLaTeXをインストールしないので環境が汚れず，フルセットのイメージなのでパッケージ不足のトラブルも起きません．
-
-### セットアップ（初回だけ）
-
-1. [Docker Desktop](https://www.docker.com/products/docker-desktop/)を公式サイトからダウンロードしてインストールする
-2. Docker Desktopを起動する（メニューバーにクジラのアイコンが表示され，安定するまで少し待つ）
-
-### 使い方（毎回）
-
-Docker Desktopが起動している状態で，[テンプレートのフォルダに移動](#ターミナルの基本方法24で共通)してから実行します．
-
-```
-make docker
-```
-
-**初回だけ**イメージのダウンロード（約2.5GB，展開後約8GB）が入るため数分待ちます．画面が動いていなくても固まったわけではないので安心してください．2回目以降はすぐにコンパイルが始まります．
-
-`make docker`は次のコマンドの省略形です（`make`が使えない環境ではこちらを直接実行してもOK）．
-
-```
-docker run --rm -v "$PWD:/workdir" -w /workdir texlive/texlive:TL2025-historic latexmk main.tex
-```
-
-年度の途中でパッケージ更新によりビルドが壊れないよう，イメージは年度版（`TL2025-historic`）に固定しています．テンプレートの管理者が新年度の前にタグを上げるので，学生がイメージを更新する必要はありません（テンプレートを新しくしたときは `make docker` が新しいイメージを自動でダウンロードします）．
-
-## 方法4:Appleコンテナで書く
-
-macOS 26以降のApple Silicon Macなら，Docker Desktopの代わりにApple公式の[containerコマンド](https://github.com/apple/container)でも方法3と同じイメージでコンパイルできます（比較的新しいツールなので実験的な位置づけです）．
+macOS 26以降のApple Silicon Macでは，Apple公式の[containerコマンド](https://github.com/apple/container)でコンパイルできます．TeX Liveはコンテナ内で動きます（比較的新しいツールなので実験的な位置づけです）．
 
 **自分のMacが対応しているか確認:** りんごメニュー → `このMacについて` を開き，「チップ」に **Apple M1/M2/M3/M4** などと表示されていて（＝Apple Silicon），macOSが **26以降**であればOKです．
 
@@ -183,6 +153,8 @@ brew install container
 
 ### 使い方（毎回）
 
+[テンプレートのフォルダに移動](#ターミナルの基本方法23で共通)してから実行します．
+
 ```
 # コンテナサービスを起動（Macを再起動した後にも一度実行が必要）
 container system start
@@ -194,13 +166,15 @@ make container
 初回の `container system start` で既定の Linux カーネルをインストールするか聞かれたら，`Y` を入力してインストールが完了するまで待ってください．
 詳しくは[Appleの初回起動手順](https://github.com/apple/container/blob/main/docs/tutorials/start-here.md#start-the-container-service)を参照してください．
 
-初回のコンパイルではイメージのダウンロードで数分待ちます．`make container`は次のコマンドの省略形です．
+初回のコンパイルではTeX Liveのイメージをダウンロードします（約2.5GB，展開後約8GB）．年度内で同じ環境を使えるよう，イメージを `TL2025-historic` に固定しています．このイメージは `linux/amd64` 用で，AppleコンテナではRosettaを使って実行されます．
+
+`make container`は次のコマンドの省略形です．
 
 ```
 container run --rm -v "$PWD:/workdir" -w /workdir texlive/texlive:TL2025-historic latexmk main.tex
 ```
 
-メモリ不足でコンパイルに失敗する場合は，上のコマンドに `--memory 2g` を付けて実行してみてください．イメージは方法3と同じく年度版に固定しています．
+メモリ不足でコンパイルに失敗する場合は，上のコマンドの `container run` の直後に `--memory 2g` を加えて実行してみてください．
 
 ## レジュメを書き始める
 
@@ -302,7 +276,6 @@ container run --rm -v "$PWD:/workdir" -w /workdir texlive/texlive:TL2025-histori
 ```
 latexmk thesis.tex               # ローカルの場合
 make TARGET=thesis.tex           # ローカルでmakeを使う場合
-make docker TARGET=thesis.tex    # Dockerの場合
 make container TARGET=thesis.tex # Appleコンテナの場合
 ```
 
@@ -313,15 +286,13 @@ make container TARGET=thesis.tex # Appleコンテナの場合
 | コマンド | 説明 |
 |---|---|
 | `make` | ローカル（MacTeX）でコンパイル |
-| `make docker` | Dockerでコンパイル |
 | `make container`（`make apple`） | Appleコンテナでコンパイル |
 | `make watch` | 保存のたびに自動再コンパイル（ローカル専用．Ctrl+Cで停止） |
 | `make clean` | 中間ファイルを削除（PDFは残す） |
 | `make distclean` | PDFも含めて生成物をすべて削除 |
-| `make docker-clean` | ローカルにTeXが無い場合に，Docker経由で中間ファイルを削除 |
 | `make container-clean` | ローカルにTeXが無い場合に，Appleコンテナ経由で中間ファイルを削除 |
 
-どのコマンドも `TARGET=` を付けると対象を切り替えられます（例: `make docker TARGET=thesis.tex`）．
+どのコマンドも `TARGET=` を付けると対象を切り替えられます（例: `make container TARGET=thesis.tex`）．
 
 ## うまくいかないときは（Q&A）
 
@@ -332,10 +303,9 @@ make container TARGET=thesis.tex # Appleコンテナの場合
 | 環境 | 中間ファイルだけを削除（PDFは残す） | 再コンパイル |
 |---|---|---|
 | ローカル | `make clean`（または `latexmk -c`） | `make`（または `latexmk`） |
-| Docker | `make docker-clean` | `make docker` |
 | Appleコンテナ | `make container-clean` | `make container` |
 
-PDFも消して作り直す場合，ローカルでは `make distclean`（または `latexmk -C`）を使えます．Docker・Appleコンテナでは，表の掃除コマンドを実行したあと，フォルダ直下の `main.pdf` を削除してから再コンパイルしてください．
+PDFも消して作り直す場合，ローカルでは `make distclean`（または `latexmk -C`）を使えます．Appleコンテナでは，表の掃除コマンドを実行したあと，フォルダ直下の `main.pdf` を削除してから再コンパイルしてください．
 卒論の場合は，各 `make` コマンドに `TARGET=thesis.tex` を，`latexmk` コマンドにはファイル名 `thesis.tex` を追加します．PDFも消す場合，対象は `thesis.pdf` です．
 
 **Q. `latexmk: command not found` と言われる（方法2）**
@@ -344,10 +314,7 @@ MacTeXのインストール後にターミナルを開き直していないの�
 **Q. `make: command not found` と言われる**
 コマンドライン開発ツールが入っていません．`xcode-select --install` を実行してインストールしてください（Homebrewを入れる過程で入っていることも多いです）．なお`make`を使わなくても，各方法に書いてある元のコマンドを直接実行すれば同じことができます．
 
-**Q. `Cannot connect to the Docker daemon` のようなエラーが出る（方法3）**
-Docker Desktopが起動していません．Docker Desktopアプリを起動し，安定してから再実行してください．
-
-**Q. `container` コマンドがエラーになる（方法4）**
+**Q. `container` コマンドがエラーになる（方法3）**
 サービスが起動していないのが典型例です．`container system start` を実行してから再実行してください（Macを再起動した後は毎回必要です）．
 
 **Q. 日本語フォントのエラーでPDF生成（dvipdfmx）に失敗する（方法2）**
@@ -357,7 +324,7 @@ Docker Desktopが起動していません．Docker Desktopアプリを起動し�
 `\include{}`や`\includegraphics{}`で指定したファイル名の**大文字小文字**を疑ってください．macOSは大文字小文字の違いを無視しますが，Overleafやコンテナ内のLinuxは区別します（例: `Figures/sample.JPEG` と `figures/sample.jpeg` は別物扱い）．
 
 **Q. Overleafで「コンパイルタイムアウト」になる**
-無料枠のコンパイル時間制限に達しています．画像のファイルサイズを小さくする（写真は幅1500px程度で十分），不要な中間生成を減らす，などで軽くなります．それでも厳しい場合はローカルやDockerの利用を検討してください．
+無料枠のコンパイル時間制限に達しています．画像のファイルサイズを小さくする（写真は幅1500px程度で十分），不要な中間生成を減らす，などで軽くなります．それでも厳しい場合はMacTeXやAppleコンテナの利用を検討してください．
 
 ## ライセンス
 
