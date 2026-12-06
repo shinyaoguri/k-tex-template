@@ -264,7 +264,25 @@ container run --rm -v "$PWD:/workdir" -w /workdir texlive/texlive:TL2025-histori
 
 ### 本文の書き方
 
-本文は章ごとに `thesis/` 以下の `.tex` ファイルへ `\chapter{}` から記述し，`thesis.tex` から `\include{}` で読み込みます．
+自分の論文は，まず1章だけ作ってPDFに反映されることを確認します．
+
+1. `thesis/` の中に `your-thesis` フォルダを作り，その中に `01_intro.tex` を作成します．次のように `\chapter{}` から書き始めます
+
+    ```tex
+    \chapter{序論}
+    ここに研究の背景と目的を書きます．
+    ```
+
+2. `thesis.tex` の `\mainmatter` の下にある見本5章の `\include{thesis/example/...}` をコメントアウトし，自分の章の `\include` を有効にします．変更後，有効な行は次の2行です
+
+    ```tex
+    \mainmatter
+    \include{thesis/your-thesis/01_intro}
+    ```
+
+3. [卒論のコンパイル](#卒論のコンパイル)の手順で `thesis.tex` をコンパイルし，`thesis.pdf` の目次と本文に自分の章があることを確認します．章が出ないときは，ログの `No file ...` や，ファイル名と `\include` のパスが合っているかを確認してください
+
+章を増やすときは，同じフォルダに `.tex` ファイルを作り，読みたい順で `thesis.tex` に `\include` を追加します．
 `thesis/example/` には，論文の書き方の解説とLaTeX記法サンプルを兼ねた記述例（序論・論文執筆の作法・文章作成のためのLaTeX記法・図表数式コードの記法・結論の5章）が用意されているので参考にしてください．
 画像の載せ方（サイズ・回転・トリミング・横並び・回り込み・横向きページ），表（セル結合・幅指定・数値揃え・色付き・ページまたぎ），数式，グラフ（pgfplots），ソースコード，アルゴリズムなど，多くのパターンを実例とソースコード付きで網羅しています．
 章番号は`quotchap`パッケージで装飾され，各ページのヘッダーに章・節のタイトル，フッターにページ番号が表示されます．
@@ -277,8 +295,10 @@ container run --rm -v "$PWD:/workdir" -w /workdir texlive/texlive:TL2025-histori
 `thesis.tex` はデフォルトの対象（`main.tex`）ではないため，ファイル名の指定が必要です．
 
 ```
-latexmk thesis.tex          # ローカルの場合
-make TARGET=thesis.tex      # makeを使う場合（docker/containerでも同様）
+latexmk thesis.tex               # ローカルの場合
+make TARGET=thesis.tex           # ローカルでmakeを使う場合
+make docker TARGET=thesis.tex    # Dockerの場合
+make container TARGET=thesis.tex # Appleコンテナの場合
 ```
 
 ## makeコマンド一覧
