@@ -190,7 +190,10 @@ container system start
 make container
 ```
 
-初回はイメージのダウンロードで数分待ちます．`make container`は次のコマンドの省略形です．
+初回の `container system start` で既定の Linux カーネルをインストールするか聞かれたら，`Y` を入力してインストールが完了するまで待ってください．
+詳しくは[Appleの初回起動手順](https://github.com/apple/container/blob/main/docs/tutorials/start-here.md#start-the-container-service)を参照してください．
+
+初回のコンパイルではイメージのダウンロードで数分待ちます．`make container`は次のコマンドの省略形です．
 
 ```
 container run --rm -v "$PWD:/workdir" -w /workdir texlive/texlive:TL2025-historic latexmk main.tex
@@ -302,7 +305,16 @@ make TARGET=thesis.tex      # makeを使う場合（docker/containerでも同様
 
 **Q. コンパイルに失敗した．何を見ればいい?**
 ターミナル（またはOverleafのログ）で `!` から始まる行を探してください．そこがエラーの本体です（例: `! Undefined control sequence.` は存在しないコマンドを使っている）．エラーの下に出る `l.42` のような表示は「42行目あたりが原因」という意味です．
-原因を直しても失敗が続く場合は，一度 `latexmk -C`（または `make distclean`）で生成物を全部消してからコンパイルし直すと直ることがあります．
+原因を直しても失敗が続く場合は，テンプレートのフォルダで使用環境に合った掃除コマンドを実行し，コンパイルし直してください．
+
+| 環境 | 中間ファイルだけを削除（PDFは残す） | 再コンパイル |
+|---|---|---|
+| ローカル | `make clean`（または `latexmk -c`） | `make`（または `latexmk`） |
+| Docker | `make docker-clean` | `make docker` |
+| Appleコンテナ | `make container-clean` | `make container` |
+
+PDFも消して作り直す場合，ローカルでは `make distclean`（または `latexmk -C`）を使えます．Docker・Appleコンテナでは，表の掃除コマンドを実行したあと，フォルダ直下の `main.pdf` を削除してから再コンパイルしてください．
+卒論の場合は，各 `make` コマンドに `TARGET=thesis.tex` を，`latexmk` コマンドにはファイル名 `thesis.tex` を追加します．PDFも消す場合，対象は `thesis.pdf` です．
 
 **Q. `latexmk: command not found` と言われる（方法2）**
 MacTeXのインストール後にターミナルを開き直していないのが典型例です．ターミナルを終了して開き直してください．それでもダメならインストールが完了しているか確認を．
