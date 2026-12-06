@@ -231,7 +231,9 @@ ChatGPTやGemini，Claude等の生成AIは，文章の推敲やアイデアの�
 \LaTeX が自動的に適切な位置に配置するため，本文中で\verb|\vspace|や\verb|\vskip|を用いたスペースの手動調整はできるだけ行わないこと．
 
 図\ref{fig:sample}に\verb|\includegraphics|による画像ファイルの読み込み例を示す．
-\verb|\width|でカラム幅に対する比率を指定できる．
+\verb|width=0.8\columnwidth|は，画像の幅を1段の幅の80\%にする指定である．
+画像のパスは\texttt{main.tex}があるフォルダを基準に書く．
+自分の画像は\texttt{resume/figures/}に置き，以下の\texttt{sample.jpeg}をそのファイル名に置き換える．
 
 \begin{figure}[tb]
     \centering
