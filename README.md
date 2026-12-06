@@ -210,16 +210,17 @@ container run --rm -v "$PWD:/workdir" -w /workdir texlive/texlive:TL2025-histori
 
 ### 手順
 
-1. まず何も変更せずに一度コンパイルして，`main.pdf`（見本のレジュメ）ができることを確認します
-2. `resume/your-resume.tex` を開き，`resume/example.tex` を参考にしながら自分の内容を書きます
-3. `main.tex` を開き，読み込むファイルを次のように切り替えます（`%`はコメント＝その行を無効にする記号です）
+1. まず何も変更せずに `main.tex` をコンパイルし，見本のレジュメが表示されることを確認します．ローカルとコンテナでは `main.pdf` ができます
+2. `main.tex` を開き，自分用のファイルを読み込むように次の2行を変更します．行頭の `%` はその行を無効にするコメント記号です
 
     ```tex
     % \include{resume/example}
     \include{resume/your-resume}
     ```
 
-4. コンパイルしてPDFを確認しながら書き進めます
+3. `resume/your-resume.tex` を開き，まず `\title{タイトル}` のかっこの中を自分のタイトルに変更します
+4. `main.tex` を再コンパイルし，PDFのタイトルが変わったことを確認します．以降も編集は `resume/your-resume.tex`，コンパイルは `main.tex` から行います
+5. 学籍番号・氏名・指導教員名を入力し，各節のコメントと `resume/example.tex` を参考に本文を書きます
 
 書き方がわからないもの（図の挿入，表，数式，箇条書きなど）が出てきたら，`resume/example.tex` の中に実例とコードがあるので探してみてください．
 
